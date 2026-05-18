@@ -1,4 +1,4 @@
-const cacheName = "jike-english-v1";
+const cacheName = "jike-english-v2";
 const baseUrl = import.meta.env.BASE_URL;
 
 function appUrl(path = ""): string {
@@ -24,6 +24,16 @@ export function registerServiceWorker(): void {
   if (!("serviceWorker" in navigator)) {
     return;
   }
+
+  let refreshing = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (refreshing) {
+      return;
+    }
+
+    refreshing = true;
+    window.location.reload();
+  });
 
   window.addEventListener("load", () => {
     navigator.serviceWorker

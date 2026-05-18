@@ -1,4 +1,4 @@
-const CACHE_NAME = "jike-english-v1";
+const CACHE_NAME = "jike-english-v2";
 
 const scopePath = new URL(self.registration.scope).pathname.replace(/\/$/, "");
 const withBase = (path) => `${scopePath}${path}`;
@@ -10,8 +10,12 @@ const CORE_ASSETS = [
   withBase("/apple-touch-icon.png"),
   withBase("/icon-192.png"),
   withBase("/icon-512.png"),
+  withBase("/app-icon-180-v2.png"),
+  withBase("/app-icon-192-v2.png"),
+  withBase("/app-icon-512-v2.png"),
   withBase("/assets/logo/app-logo.png"),
   withBase("/assets/backgrounds/home-bg.png"),
+  withBase("/assets/backgrounds/home-bg-loop.mp4"),
   withBase("/assets/backgrounds/learning-bg.png"),
   withBase("/assets/audio/background-music.mp3"),
   withBase("/assets/panels/training-card.png"),
@@ -74,6 +78,19 @@ self.addEventListener("fetch", (event) => {
           return response;
         })
         .catch(() => caches.match(withBase("/index.html"))),
+    );
+    return;
+  }
+
+  if (/\.(mp4|webm)$/i.test(new URL(event.request.url).pathname)) {
+    event.respondWith(
+      fetch(event.request)
+        .then((response) => {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          return response;
+        })
+        .catch(() => caches.match(event.request)),
     );
     return;
   }
