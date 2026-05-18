@@ -1,4 +1,4 @@
-const CACHE_NAME = "jike-english-v2";
+const CACHE_NAME = "jike-english-v3";
 
 const scopePath = new URL(self.registration.scope).pathname.replace(/\/$/, "");
 const withBase = (path) => `${scopePath}${path}`;
@@ -15,7 +15,9 @@ const CORE_ASSETS = [
   withBase("/app-icon-512-v2.png"),
   withBase("/assets/logo/app-logo.png"),
   withBase("/assets/backgrounds/home-bg.png"),
+  withBase("/assets/backgrounds/home-bg-v2.png"),
   withBase("/assets/backgrounds/home-bg-loop.mp4"),
+  withBase("/assets/backgrounds/home-bg-loop-v2.mp4"),
   withBase("/assets/backgrounds/learning-bg.png"),
   withBase("/assets/audio/background-music.mp3"),
   withBase("/assets/panels/training-card.png"),

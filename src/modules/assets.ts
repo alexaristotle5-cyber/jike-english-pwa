@@ -5,7 +5,7 @@ export function assetPath(path: string): string {
 
 export function installAssetCssVariables(): void {
   const assets = {
-    "--asset-home-bg": "assets/backgrounds/home-bg.png",
+    "--asset-home-bg": "assets/backgrounds/home-bg-v2.png",
     "--asset-learning-bg": "assets/backgrounds/learning-bg.png",
     "--asset-button-small": "assets/buttons/small-round.png",
     "--asset-button-function": "assets/buttons/function-medium.png",

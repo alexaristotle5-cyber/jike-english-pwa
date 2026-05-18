@@ -66,8 +66,8 @@ export function createHomeView(audio: AudioController): HTMLElement {
 
   root.innerHTML = `
     <section class="home-panel" aria-label="即刻英语首页">
-      <video class="home-bg-video is-active" src="${assetPath("assets/backgrounds/home-bg-loop.mp4")}" poster="${assetPath("assets/backgrounds/home-bg.png")}" muted playsinline preload="auto" aria-hidden="true"></video>
-      <video class="home-bg-video" src="${assetPath("assets/backgrounds/home-bg-loop.mp4")}" poster="${assetPath("assets/backgrounds/home-bg.png")}" muted playsinline preload="auto" aria-hidden="true"></video>
+      <video class="home-bg-video is-active" src="${assetPath("assets/backgrounds/home-bg-loop-v2.mp4")}" poster="${assetPath("assets/backgrounds/home-bg-v2.png")}" muted playsinline preload="auto" aria-hidden="true"></video>
+      <video class="home-bg-video" src="${assetPath("assets/backgrounds/home-bg-loop-v2.mp4")}" poster="${assetPath("assets/backgrounds/home-bg-v2.png")}" muted playsinline preload="auto" aria-hidden="true"></video>
       <div class="home-copy">
         <p class="home-kicker">主动回忆 · 听力反推</p>
         <h1>即刻英语</h1>

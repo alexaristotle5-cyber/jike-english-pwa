@@ -1,4 +1,4 @@
-const cacheName = "jike-english-v2";
+const cacheName = "jike-english-v3";
 const baseUrl = import.meta.env.BASE_URL;
 
 function appUrl(path = ""): string {
